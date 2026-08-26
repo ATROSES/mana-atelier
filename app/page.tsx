@@ -1,69 +1,175 @@
 import Image from "next/image";
+import Link from "next/link";
+import { products, ETSY_SHOP_URL } from "@/lib/products";
+
+const highlights = [
+  {
+    title: "Three Generations",
+    body: "From grandfather to father to son — the same hand tools, the same patience, passed down for decades in Essaouira.",
+  },
+  {
+    title: "Rare Thuya Burl",
+    body: "Native to the Atlas foothills, prized for its swirling grain and warm, cedar-like natural fragrance.",
+  },
+  {
+    title: "Never Mass-Produced",
+    body: "Every piece is shaped by hand with chisels and hand planes — no two grain patterns are ever the same.",
+  },
+];
+
+const featured = [products[0], products[2], products[1]];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <main>
+      <section className="relative overflow-hidden text-cream">
         <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/images/workshop/workshop-5.jpg"
+          alt="Master artisan Simohammed Mana hand-carving Thuya wood in the Mana Atelier workshop"
+          fill
           priority
+          className="object-cover"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+        <div className="absolute inset-0 bg-gradient-to-b from-walnut/85 via-walnut/70 to-walnut/90" />
+        <div className="relative mx-auto flex min-h-[88vh] max-w-6xl flex-col items-start justify-center gap-8 px-6 py-28 md:px-10">
+          <p className="text-xs uppercase tracking-[0.35em] text-brass">
+            Essaouira, Morocco — Est. Three Generations Ago
           </p>
+          <h1 className="max-w-3xl font-display text-5xl leading-[1.05] md:text-7xl">
+            Handcrafted Moroccan
+            <br />
+            <span className="italic text-brass">Thuya Wood</span>
+          </h1>
+          <p className="max-w-xl text-lg leading-relaxed text-cream/80">
+            Authentic, hand-carved pieces from a family workshop — where a
+            master artisan and his sons turn rare burl wood into heirloom
+            art, exactly as it has been done for three generations.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-5">
+            <a
+              href={ETSY_SHOP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border border-brass bg-brass px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-walnut transition-colors hover:bg-transparent hover:text-brass"
+            >
+              Shop the Collection
+            </a>
+            <Link
+              href="/about"
+              className="border border-cream/40 px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-cream transition-colors hover:border-cream"
+            >
+              Our Story
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-24 md:px-10">
+        <div className="grid gap-14 md:grid-cols-3">
+          {highlights.map((item) => (
+            <div key={item.title} className="border-t border-terracotta/30 pt-7">
+              <h3 className="font-display text-xl text-walnut">{item.title}</h3>
+              <p className="mt-4 text-sm leading-relaxed text-stone">
+                {item.body}
+              </p>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pb-24 md:px-10">
+        <div className="flex items-end justify-between gap-6">
+          <div>
+            <p className="text-xs uppercase tracking-[0.3em] text-terracotta">
+              Selected Works
+            </p>
+            <h2 className="mt-3 font-display text-3xl text-walnut md:text-4xl">
+              Featured Pieces
+            </h2>
+          </div>
+          <Link
+            href="/shop"
+            className="hidden shrink-0 text-xs uppercase tracking-[0.2em] text-walnut underline decoration-terracotta underline-offset-8 hover:text-terracotta md:inline"
+          >
+            View Full Collection
+          </Link>
+        </div>
+
+        <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-3">
+          {featured.map((product) => (
+            <a
+              key={product.slug}
+              href={ETSY_SHOP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block"
+            >
+              <div className="relative aspect-[4/5] overflow-hidden bg-cream-soft">
+                <Image
+                  src={product.image}
+                  alt={product.title}
+                  fill
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <p className="mt-5 text-xs uppercase tracking-[0.2em] text-terracotta">
+                {product.category}
+              </p>
+              <h3 className="mt-2 font-display text-lg text-walnut">
+                {product.title}
+              </h3>
+              <p className="mt-1 text-sm text-stone">
+                ${product.price.toFixed(2)}
+              </p>
+            </a>
+          ))}
+        </div>
+
+        <Link
+          href="/shop"
+          className="mt-10 block text-center text-xs uppercase tracking-[0.2em] text-walnut underline decoration-terracotta underline-offset-8 hover:text-terracotta md:hidden"
+        >
+          View Full Collection
+        </Link>
+      </section>
+
+      <section className="bg-cream-soft">
+        <div className="mx-auto max-w-4xl px-6 py-24 text-center md:px-10">
+          <p className="font-display text-2xl italic leading-relaxed text-walnut md:text-3xl">
+            &ldquo;When you buy from Mana Atelier, you are not receiving a
+            mass-produced item. You are holding a piece shaped by hands that
+            have spent a lifetime working with wood.&rdquo;
+          </p>
+          <p className="mt-8 text-xs uppercase tracking-[0.25em] text-terracotta">
+            — The Mana Family
+          </p>
+          <Link
+            href="/about"
+            className="mt-10 inline-block text-xs uppercase tracking-[0.2em] text-walnut underline decoration-terracotta underline-offset-8 hover:text-terracotta"
+          >
+            Read Our Full Story
+          </Link>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-24 text-center md:px-10">
+        <h2 className="font-display text-3xl text-walnut md:text-4xl">
+          Bring Home a Piece of Essaouira
+        </h2>
+        <p className="mx-auto mt-5 max-w-xl leading-relaxed text-stone">
+          Every item is available on Etsy, shipped directly from our
+          workshop to collectors and gift-givers around the world.
+        </p>
+        <a
+          href={ETSY_SHOP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-10 inline-block border border-walnut px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-walnut transition-colors hover:border-terracotta hover:text-terracotta"
+        >
+          Visit Our Etsy Shop
+        </a>
+      </section>
+    </main>
   );
 }

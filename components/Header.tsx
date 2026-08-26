@@ -1,0 +1,46 @@
+import Link from "next/link";
+
+const ETSY_URL = "https://www.etsy.com/shop/ManasAtelier";
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "Our Story" },
+  { href: "/shop", label: "Shop" },
+  { href: "/contact", label: "Contact" },
+];
+
+export default function Header() {
+  return (
+    <header className="sticky top-0 z-50 border-b border-walnut/15 bg-cream/95 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 md:px-10">
+        <Link
+          href="/"
+          className="font-display text-lg tracking-[0.08em] text-walnut"
+        >
+          MANA ATELIER
+        </Link>
+
+        <nav className="hidden items-center gap-10 md:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-xs uppercase tracking-[0.2em] text-stone transition-colors hover:text-terracotta"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <a
+          href={ETSY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="border border-walnut px-5 py-2.5 text-xs uppercase tracking-[0.2em] text-walnut transition-colors hover:border-terracotta hover:text-terracotta"
+        >
+          Shop on Etsy
+        </a>
+      </div>
+    </header>
+  );
+}

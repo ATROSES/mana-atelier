@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ETSY_SHOP_URL } from "@/lib/products";
+import Eyebrow from "@/components/Eyebrow";
 
 export const metadata: Metadata = {
   title: "Contact — Mana Atelier",
@@ -8,11 +9,11 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="mx-auto max-w-2xl px-6 py-20 text-center">
-      <p className="text-sm uppercase tracking-widest text-terracotta">
-        Get in Touch
-      </p>
-      <h1 className="mt-2 font-display text-4xl text-walnut">
+    <main className="mx-auto max-w-2xl px-6 py-24 text-center md:px-10">
+      <div className="flex justify-center">
+        <Eyebrow>Get in Touch</Eyebrow>
+      </div>
+      <h1 className="mt-5 font-display text-4xl text-walnut">
         We&apos;d Love to Hear From You
       </h1>
       <p className="mt-6 leading-relaxed text-stone">
@@ -26,7 +27,7 @@ export default function ContactPage() {
         href={ETSY_SHOP_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-8 inline-block border border-walnut bg-walnut px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-cream transition-colors hover:bg-transparent hover:text-walnut"
+        className="mt-8 inline-block bg-terracotta px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-cream transition-colors hover:bg-walnut"
       >
         Message Us on Etsy
       </a>

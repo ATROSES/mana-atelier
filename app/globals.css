@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --cream: #f6f1e7;
+  --cream: #f5efe5;
   --cream-soft: #efe6d6;
-  --walnut: #2f2117;
+  --tan: #e4d5be;
+  --walnut: #2b2019;
   --walnut-soft: #4a3627;
-  --terracotta: #a85c32;
+  --charcoal: #292f2c;
+  --terracotta: #a4572d;
   --terracotta-soft: #c17a4f;
   --brass: #ad8a4f;
   --stone: #6b5f52;
@@ -14,8 +16,10 @@
 @theme inline {
   --color-cream: var(--cream);
   --color-cream-soft: var(--cream-soft);
+  --color-tan: var(--tan);
   --color-walnut: var(--walnut);
   --color-walnut-soft: var(--walnut-soft);
+  --color-charcoal: var(--charcoal);
   --color-terracotta: var(--terracotta);
   --color-terracotta-soft: var(--terracotta-soft);
   --color-brass: var(--brass);

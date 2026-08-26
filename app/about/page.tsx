@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { withBasePath } from "@/lib/basePath";
+import Eyebrow from "@/components/Eyebrow";
 
 export const metadata: Metadata = {
   title: "Our Story — Mana Atelier",
@@ -52,20 +53,19 @@ export default function AboutPage() {
           className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-walnut/90 via-walnut/40 to-walnut/20" />
-        <div className="relative flex h-full max-w-6xl mx-auto items-end px-6 pb-12">
+        <div className="relative flex h-full max-w-6xl mx-auto items-end px-6 pb-12 md:px-10">
           <div>
-            <p className="text-sm uppercase tracking-[0.3em] text-brass">
-              Essaouira, Morocco
-            </p>
-            <h1 className="mt-2 font-display text-4xl text-cream md:text-5xl">
+            <Eyebrow light>Essaouira, Morocco</Eyebrow>
+            <h1 className="mt-4 font-display text-4xl text-cream md:text-5xl">
               Three Generations of Craftsmanship
             </h1>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-6 py-16">
-        <div className="space-y-6 leading-relaxed text-stone">
+      <section className="mx-auto max-w-3xl px-6 py-20 md:px-10">
+        <Eyebrow>The Story</Eyebrow>
+        <div className="mt-6 space-y-6 leading-relaxed text-stone">
           <p>
             The story of Mana Atelier began with our grandfather. He
             established our workshop decades ago with a simple vision: to
@@ -88,46 +88,49 @@ export default function AboutPage() {
             father, and son.
           </p>
         </div>
+      </section>
 
-        <div className="mt-14">
-          <h2 className="font-display text-2xl text-walnut">
+      <section className="bg-charcoal py-20 text-cream md:py-24">
+        <div className="mx-auto max-w-3xl px-6 md:px-10">
+          <Eyebrow light>The Material</Eyebrow>
+          <h2 className="mt-5 font-display text-3xl leading-tight">
             What Makes Moroccan Thuya Wood So Special?
           </h2>
-          <p className="mt-4 leading-relaxed text-stone">
+          <p className="mt-5 leading-relaxed text-cream/70">
             Native to the foothills of the Atlas Mountains and the coastal
             regions near Essaouira, Thuya (Tetraclinis articulata) is one of
             the most sought-after exotic woods in the world.
           </p>
-          <div className="mt-8 grid gap-8 sm:grid-cols-3">
-            <div>
-              <h3 className="font-display text-lg text-terracotta">
+          <div className="mt-10 grid gap-8 divide-y divide-cream/10 sm:grid-cols-3 sm:divide-y-0">
+            <div className="pt-6 sm:pt-0">
+              <h3 className="font-display text-lg italic text-terracotta-soft">
                 Intricate Burl Grain
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-stone">
+              <p className="mt-2 text-sm leading-relaxed text-cream/60">
                 Prized root burls form dense, swirling grain patterns —
                 no two ever grow the same way.
               </p>
             </div>
-            <div>
-              <h3 className="font-display text-lg text-terracotta">
+            <div className="pt-6 sm:pt-0">
+              <h3 className="font-display text-lg italic text-terracotta-soft">
                 Natural Aromatic Scent
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-stone">
+              <p className="mt-2 text-sm leading-relaxed text-cream/60">
                 Rich, warm, cedar-like fragrance that fills a room the
                 moment the box is opened.
               </p>
             </div>
-            <div>
-              <h3 className="font-display text-lg text-terracotta">
+            <div className="pt-6 sm:pt-0">
+              <h3 className="font-display text-lg italic text-terracotta-soft">
                 Durability &amp; Weight
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-stone">
+              <p className="mt-2 text-sm leading-relaxed text-cream/60">
                 Naturally dense wood that ages gracefully into a rich,
                 golden-brown patina over time.
               </p>
             </div>
           </div>
-          <p className="mt-8 leading-relaxed text-stone">
+          <p className="mt-10 leading-relaxed text-cream/70">
             Because every piece of wood carries its own natural variations
             in color, knot density, and grain, no two items from our
             atelier are ever identical. The small knots, subtle tone
@@ -138,17 +141,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-cream-soft py-16">
-        <div className="mx-auto max-w-6xl px-6">
-          <h2 className="font-display text-2xl text-walnut">
-            From Our Workshop in Essaouira
+      <section className="bg-tan py-20 md:py-24">
+        <div className="mx-auto max-w-6xl px-6 md:px-10">
+          <Eyebrow>From the Workshop</Eyebrow>
+          <h2 className="mt-5 font-display text-3xl text-walnut">
+            Inside Our Essaouira Studio
           </h2>
-          <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3">
             {gallery.map((src) => (
-              <div
-                key={src}
-                className="relative aspect-square overflow-hidden rounded-lg"
-              >
+              <div key={src} className="relative aspect-square overflow-hidden">
                 <Image
                   src={withBasePath(src)}
                   alt="Inside the Mana Atelier woodworking workshop"
@@ -162,12 +163,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <h2 className="font-display text-2xl text-walnut">The Mana Family</h2>
-        <div className="mt-8 grid gap-10 sm:grid-cols-2">
+      <section className="mx-auto max-w-6xl px-6 py-20 md:px-10">
+        <Eyebrow>The Family</Eyebrow>
+        <h2 className="mt-5 font-display text-3xl text-walnut">
+          The Mana Family
+        </h2>
+        <div className="mt-10 grid gap-10 sm:grid-cols-2">
           {team.map((member) => (
             <div key={member.name} className="flex gap-5">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-walnut font-display text-lg text-cream">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-terracotta font-display text-base italic text-terracotta">
                 {member.name
                   .split(" ")
                   .map((n) => n[0])

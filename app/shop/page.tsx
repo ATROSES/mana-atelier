@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { products, ETSY_SHOP_URL } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
+import Eyebrow from "@/components/Eyebrow";
 
 export const metadata: Metadata = {
   title: "Shop — Mana Atelier",
@@ -12,10 +13,8 @@ export default function ShopPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-20 md:px-10">
       <div className="max-w-2xl">
-        <p className="text-xs uppercase tracking-[0.3em] text-terracotta">
-          The Collection
-        </p>
-        <h1 className="mt-3 font-display text-4xl text-walnut md:text-5xl">
+        <Eyebrow>The Collection</Eyebrow>
+        <h1 className="mt-5 font-display text-4xl text-walnut md:text-5xl">
           Shop Handcrafted Thuya Wood
         </h1>
         <p className="mt-5 leading-relaxed text-stone">
@@ -31,11 +30,9 @@ export default function ShopPage() {
         ))}
       </div>
 
-      <div className="mt-24 border border-walnut/15 px-8 py-14 text-center">
-        <h2 className="font-display text-2xl text-walnut">
-          Looking for something custom?
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl leading-relaxed text-stone">
+      <div className="mt-24 bg-charcoal px-8 py-14 text-center text-cream">
+        <h2 className="font-display text-2xl">Looking for something custom?</h2>
+        <p className="mx-auto mt-4 max-w-xl leading-relaxed text-cream/70">
           We take custom orders for tables, boxes, and inlay work. Message
           our shop on Etsy and we&apos;ll get back to you personally.
         </p>
@@ -43,7 +40,7 @@ export default function ShopPage() {
           href={ETSY_SHOP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-8 inline-block border border-walnut px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-walnut transition-colors hover:border-terracotta hover:text-terracotta"
+          className="mt-8 inline-block bg-terracotta px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-cream transition-colors hover:bg-cream hover:text-walnut"
         >
           Visit Full Shop on Etsy
         </a>

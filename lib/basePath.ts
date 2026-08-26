@@ -1,0 +1,8 @@
+const REPO_NAME = "mana-atelier";
+
+export const BASE_PATH =
+  process.env.GITHUB_ACTIONS === "true" ? `/${REPO_NAME}` : "";
+
+export function withBasePath(path: string) {
+  return `${BASE_PATH}${path}`;
+}

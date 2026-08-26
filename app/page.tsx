@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { products, ETSY_SHOP_URL } from "@/lib/products";
+import { withBasePath } from "@/lib/basePath";
 
 const highlights = [
   {
@@ -24,7 +25,7 @@ export default function Home() {
     <main>
       <section className="relative overflow-hidden text-cream">
         <Image
-          src="/images/workshop/workshop-5.jpg"
+          src={withBasePath("/images/workshop/workshop-5.jpg")}
           alt="Master artisan Simohammed Mana hand-carving Thuya wood in the Mana Atelier workshop"
           fill
           priority
@@ -106,7 +107,7 @@ export default function Home() {
             >
               <div className="relative aspect-[4/5] overflow-hidden bg-cream-soft">
                 <Image
-                  src={product.image}
+                  src={withBasePath(product.image)}
                   alt={product.title}
                   fill
                   sizes="(min-width: 768px) 33vw, 100vw"

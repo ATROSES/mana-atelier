@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { withBasePath } from "@/lib/basePath";
 
 export const metadata: Metadata = {
   title: "Our Story — Mana Atelier",
@@ -44,7 +45,7 @@ export default function AboutPage() {
     <main>
       <section className="relative h-[50vh] min-h-[360px] w-full overflow-hidden">
         <Image
-          src="/images/workshop/workshop-1.jpg"
+          src={withBasePath("/images/workshop/workshop-1.jpg")}
           alt="Hand-carved Thuya wood table with mother-of-pearl inlay in the Mana Atelier workshop"
           fill
           priority
@@ -149,7 +150,7 @@ export default function AboutPage() {
                 className="relative aspect-square overflow-hidden rounded-lg"
               >
                 <Image
-                  src={src}
+                  src={withBasePath(src)}
                   alt="Inside the Mana Atelier woodworking workshop"
                   fill
                   sizes="(min-width: 768px) 33vw, 50vw"

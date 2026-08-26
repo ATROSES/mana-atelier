@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Product } from "@/lib/products";
 import { ETSY_SHOP_URL } from "@/lib/products";
+import { withBasePath } from "@/lib/basePath";
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
@@ -12,7 +13,7 @@ export default function ProductCard({ product }: { product: Product }) {
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-cream-soft">
         <Image
-          src={product.image}
+          src={withBasePath(product.image)}
           alt={product.title}
           fill
           sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"

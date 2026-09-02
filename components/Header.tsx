@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Diamond from "./Diamond";
+import EtsyLink from "./EtsyLink";
 
 const ETSY_URL = "https://www.etsy.com/shop/ManasAtelier";
 
@@ -33,14 +34,13 @@ export default function Header() {
           ))}
         </nav>
 
-        <a
+        <EtsyLink
           href={ETSY_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+          location="header"
           className="border border-walnut px-5 py-2.5 text-xs uppercase tracking-[0.2em] text-walnut transition-colors hover:border-terracotta hover:text-terracotta"
         >
           Visit Etsy
-        </a>
+        </EtsyLink>
       </div>
     </header>
   );

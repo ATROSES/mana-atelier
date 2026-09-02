@@ -2,13 +2,14 @@ import Image from "next/image";
 import type { Product } from "@/lib/products";
 import { ETSY_SHOP_URL } from "@/lib/products";
 import { withBasePath } from "@/lib/basePath";
+import EtsyLink from "./EtsyLink";
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
-    <a
+    <EtsyLink
       href={ETSY_SHOP_URL}
-      target="_blank"
-      rel="noopener noreferrer"
+      location="shop_grid"
+      productTitle={product.title}
       className="group block"
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-cream-soft">
@@ -32,6 +33,6 @@ export default function ProductCard({ product }: { product: Product }) {
         {product.title}
       </h3>
       <p className="mt-1 text-sm text-stone">${product.price.toFixed(2)}</p>
-    </a>
+    </EtsyLink>
   );
 }

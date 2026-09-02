@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Diamond from "./Diamond";
+import EtsyLink from "./EtsyLink";
 
 const ETSY_URL = "https://www.etsy.com/shop/ManasAtelier";
 
@@ -48,14 +49,13 @@ export default function Footer() {
           <ul className="mt-4 space-y-3 text-sm text-cream/75">
             <li>Essaouira, Morocco</li>
             <li>
-              <a
+              <EtsyLink
                 href={ETSY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                location="footer"
                 className="hover:text-cream"
               >
                 Mana Atelier on Etsy ↗
-              </a>
+              </EtsyLink>
             </li>
           </ul>
         </div>

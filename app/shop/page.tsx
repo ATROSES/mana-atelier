@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { products, ETSY_SHOP_URL } from "@/lib/products";
 import ProductCard from "@/components/ProductCard";
 import Eyebrow from "@/components/Eyebrow";
+import EtsyLink from "@/components/EtsyLink";
 
 export const metadata: Metadata = {
   title: "Shop — Mana Atelier",
@@ -36,14 +37,13 @@ export default function ShopPage() {
           We take custom orders for tables, boxes, and inlay work. Message
           our shop on Etsy and we&apos;ll get back to you personally.
         </p>
-        <a
+        <EtsyLink
           href={ETSY_SHOP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+          location="shop_custom_cta"
           className="mt-8 inline-block bg-terracotta px-8 py-3.5 text-xs uppercase tracking-[0.2em] text-cream transition-colors hover:bg-cream hover:text-walnut"
         >
           Visit Full Shop on Etsy
-        </a>
+        </EtsyLink>
       </div>
     </main>
   );

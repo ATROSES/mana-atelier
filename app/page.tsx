@@ -3,6 +3,7 @@ import Link from "next/link";
 import { products, ETSY_SHOP_URL } from "@/lib/products";
 import { withBasePath } from "@/lib/basePath";
 import Eyebrow from "@/components/Eyebrow";
+import EtsyLink from "@/components/EtsyLink";
 
 const process = [
   {
@@ -53,14 +54,13 @@ export default function Home() {
               >
                 Explore the Pieces
               </Link>
-              <a
+              <EtsyLink
                 href={ETSY_SHOP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                location="hero"
                 className="text-xs uppercase tracking-[0.2em] text-walnut transition-colors hover:text-terracotta"
               >
                 Shop on Etsy ↗
-              </a>
+              </EtsyLink>
             </div>
             <p className="mt-10 text-xs uppercase tracking-[0.2em] text-stone/70">
               Thuya Wood · Heritage · Handcraft
@@ -181,11 +181,11 @@ export default function Home() {
 
           <div className="mt-14 grid gap-x-8 gap-y-10 md:grid-cols-3">
             {collection.map(({ product, aspect, offset }) => (
-              <a
+              <EtsyLink
                 key={product.slug}
                 href={ETSY_SHOP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                location="home_collection"
+                productTitle={product.title}
                 className={`group block ${offset}`}
               >
                 <div className={`relative overflow-hidden ${aspect}`}>
@@ -210,7 +210,7 @@ export default function Home() {
                     ↗
                   </span>
                 </div>
-              </a>
+              </EtsyLink>
             ))}
           </div>
 
@@ -269,14 +269,13 @@ export default function Home() {
               See the current selection, individual piece details, and
               availability in the Mana Atelier Etsy shop.
             </p>
-            <a
+            <EtsyLink
               href={ETSY_SHOP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              location="home_final_cta"
               className="mt-8 inline-block bg-terracotta px-7 py-3.5 text-xs uppercase tracking-[0.2em] text-cream transition-colors hover:bg-walnut"
             >
               Visit Mana Atelier on Etsy
-            </a>
+            </EtsyLink>
           </div>
 
           <div className="relative aspect-[4/3] overflow-hidden shadow-xl">

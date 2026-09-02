@@ -1,7 +1,5 @@
-const REPO_NAME = "mana-atelier";
-
-export const BASE_PATH =
-  process.env.GITHUB_ACTIONS === "true" ? `/${REPO_NAME}` : "";
+// Served from the custom domain root (ateliermanas.com), so no path prefix.
+export const BASE_PATH = "";
 
 export function withBasePath(path: string) {
   return `${BASE_PATH}${path}`;
